@@ -1,0 +1,13 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/public/health", "roles": ["anonymous", "user", "bob", "manager", "admin"]},
+    {"method": "GET", "path": "/admin/users", "roles": ["admin"]},
+    {"method": "GET", "path": "/admin/audit", "roles": ["admin"]},
+    {"method": "DELETE", "path": "/admin/cache", "roles": ["admin"]},
+    {"method": "GET", "path": "/api/reports", "roles": ["manager", "admin"]},
+    {"method": "GET", "path": "/api/orders/{id}", "roles": ["user", "bob", "manager", "admin"],
+     "sample_id": 1, "owners": {"user": [1, 2], "bob": [3]}},
+    {"method": "GET", "path": "/api/profiles/{id}", "roles": ["user", "bob", "manager", "admin"],
+     "sample_id": 1, "owners": {"user": [1], "bob": [2]}}
+  ]
+}
