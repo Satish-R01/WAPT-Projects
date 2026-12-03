@@ -1,0 +1,49 @@
+# Settings for the command injection and SSTI tester.
+delay: 0.0              # seconds between requests (be gentle even in a lab)
+max_pages: 40           # crawl limit
+time_based:
+  enabled: true
+  sleep_seconds: 2      # payload sleeps this long
+  min_extra: 1.5        # response must be this much slower than the baseline
+  confirm: true         # send sleep 0 and sleep N again before reporting
+
+# severity -> points for the overall risk score (capped at 100)
+weights: {Critical: 40, High: 25, Medium: 10, Low: 3, Info: 0}
+confidence_factor: {Certain: 1.0, Firm: 0.8, Tentative: 0.5}
+
+findings:
+  cmdi_reflected:
+    title: OS command injection (output shown)
+    severity: Critical
+    cwe: CWE-78
+    owasp: "A03:2021 Injection"
+    wstg: WSTG-INPV-12
+    fix: Do not build shell commands from user input. Call the program with an argument list (no shell) and allow only a strict pattern like a hostname.
+  cmdi_blind:
+    title: Blind OS command injection (time based)
+    severity: Critical
+    cwe: CWE-78
+    owasp: "A03:2021 Injection"
+    wstg: WSTG-INPV-12
+    fix: Remove the shell call. A blocklist of characters is not enough, $( ) and new lines still work.
+  ssti:
+    title: Server-side template injection
+    severity: High
+    cwe: CWE-1336
+    owasp: "A03:2021 Injection"
+    wstg: WSTG-INPV-18
+    fix: Never join user input into template text. Pass it to the template as a variable and keep autoescape on.
+  template_error:
+    title: Template error message shown to the user
+    severity: Low
+    cwe: CWE-209
+    owasp: "A05:2021 Security Misconfiguration"
+    wstg: WSTG-ERRH-01
+    fix: Show a generic error page and log the details on the server only.
+  filter_seen:
+    title: Input filter found (bypass was tried)
+    severity: Info
+    cwe: CWE-184
+    owasp: "A03:2021 Injection"
+    wstg: WSTG-INPV-12
+    fix: Keep a strict allowlist (like the safe ping endpoint). A blocklist of characters is easy to bypass.
