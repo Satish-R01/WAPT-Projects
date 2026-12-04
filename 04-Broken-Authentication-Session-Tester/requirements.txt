@@ -1,0 +1,5 @@
+# The tester uses only the Python standard library + PyYAML for config.yaml.
+# Flask is only for the local lab app, pytest for the tests.
+PyYAML>=6.0
+flask>=3.0
+pytest

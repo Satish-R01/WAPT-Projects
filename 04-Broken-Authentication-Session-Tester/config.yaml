@@ -1,0 +1,29 @@
+# Broken Authentication and Session Tester settings
+target_profiles:          # same lab, two route sets: vulnerable and fixed
+  vulnerable: ""
+  fixed: "/fixed"
+login:
+  path: /login
+  user_field: username
+  pass_field: password
+  profile_path: /profile
+  logout_path: /logout
+  reset_path: /reset
+  cookie_name: sid
+valid_user: alice
+valid_password: Alice#2026
+unknown_user: no_such_user_x9
+wrong_password: wrong-password-1
+session_samples: 12        # logins used to judge session id randomness
+lockout_attempts: 10       # wrong passwords sent to test lockout
+reset_samples: 5
+min_session_entropy_bits: 64
+severity_weight: {critical: 25, high: 15, medium: 8, low: 3}
+mapping:                   # OWASP Top 10 2021 A07, CWE, WSTG
+  user_enumeration:   {owasp: "A07:2021", cwe: "CWE-204", wstg: "IDNT-04",  sev: medium}
+  weak_cookie_flags:  {owasp: "A07:2021", cwe: "CWE-1004", wstg: "SESS-02", sev: medium}
+  predictable_session: {owasp: "A07:2021", cwe: "CWE-330", wstg: "SESS-01", sev: critical}
+  session_fixation:   {owasp: "A07:2021", cwe: "CWE-384", wstg: "SESS-03",  sev: high}
+  logout_not_invalidated: {owasp: "A07:2021", cwe: "CWE-613", wstg: "SESS-06", sev: high}
+  no_lockout:         {owasp: "A07:2021", cwe: "CWE-307", wstg: "ATHN-03",  sev: high}
+  predictable_reset_token: {owasp: "A07:2021", cwe: "CWE-640", wstg: "ATHN-09", sev: critical}
