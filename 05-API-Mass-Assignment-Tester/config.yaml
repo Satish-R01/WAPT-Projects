@@ -1,0 +1,29 @@
+# API Mass Assignment and Data Exposure Tester settings
+target_profiles:          # same lab, two route sets
+  vulnerable: ""
+  fixed: "/fixed"
+api:
+  register_path: /api/register
+  login_path: /api/login
+  me_path: /api/me
+  users_path: /api/users
+  orders_path: /api/orders
+  openapi_path: /openapi.json
+test_user: {username: tester1, password: Tester#2026, email: tester1@lab.local}
+# extra properties we try to inject on write, grouped by what they would give an attacker
+privileged_fields:
+  role: admin
+  is_admin: true
+  isAdmin: true
+  balance: 999999
+  verified: true
+  account_type: premium
+  user_id: 1
+sensitive_markers: [password, password_hash, secret, token, api_key, ssn, internal_note, card_number]
+severity_weight: {critical: 25, high: 15, medium: 8, low: 3}
+mapping:                  # OWASP Top 10 2021 and API Security Top 10 2023
+  mass_assignment_privilege: {owasp: "A01:2021", api: "API3:2023", cwe: "CWE-915", sev: critical}
+  mass_assignment_value:     {owasp: "A04:2021", api: "API3:2023", cwe: "CWE-915", sev: high}
+  excessive_data_exposure:   {owasp: "A01:2021", api: "API3:2023", cwe: "CWE-213", sev: high}
+  hidden_field_in_spec:      {owasp: "A05:2021", api: "API9:2023", cwe: "CWE-200", sev: low}
+  update_ignores_ownership:  {owasp: "A01:2021", api: "API1:2023", cwe: "CWE-639", sev: critical}
