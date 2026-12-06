@@ -1,0 +1,21 @@
+# Race Condition and Business Logic Tester settings (local lab only)
+target_profiles:
+  vulnerable: ""
+  fixed: "/fixed"
+api: {login: /api/login, me: /api/me, coupon: /api/coupon/redeem, transfer: /api/transfer,
+      checkout: /api/checkout, ship: "/api/orders/{id}/ship", draft: /api/orders/draft}
+users:
+  attacker: {username: alice, password: "Alice#2026"}
+  victim:   {username: bob,   password: "Bob#2026"}
+coupon_code: WELCOME10
+coupon_value: 10          # what one legal redeem is worth
+burst_size: 12            # parallel requests per race test
+cheap_item: laptop        # item whose price we try to tamper with
+severity_weight: {critical: 25, high: 15, medium: 8, low: 3}
+mapping:                  # OWASP Top 10 2021 / CWE
+  coupon_race:       {owasp: "A04:2021", cwe: "CWE-362", sev: high}
+  double_spend:      {owasp: "A04:2021", cwe: "CWE-367", sev: critical}
+  negative_transfer: {owasp: "A04:2021", cwe: "CWE-20",  sev: critical}
+  price_tampering:   {owasp: "A04:2021", cwe: "CWE-472", sev: critical}
+  negative_quantity: {owasp: "A04:2021", cwe: "CWE-20",  sev: high}
+  workflow_skip:     {owasp: "A04:2021", cwe: "CWE-841", sev: high}
