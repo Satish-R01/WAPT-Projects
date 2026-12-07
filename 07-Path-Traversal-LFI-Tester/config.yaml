@@ -1,0 +1,36 @@
+# Path Traversal and LFI Tester settings (local lab only)
+target_profiles:
+  vulnerable: ""
+  fixed: "/fixed"
+endpoints:                       # GET endpoints: path, query parameter, a legal sample value
+  - {name: download, path: /download, param: name, sample: readme.txt}
+  - {name: docs,     path: /docs,     param: file, sample: guide.txt}
+  - {name: img,      path: /img,      param: path, sample: logo.txt}
+  - {name: report,   path: /report,   param: file, sample: q1.txt}
+  - {name: page,     path: /page,     param: name, sample: home.md}
+targets:                         # files we try to read, with a marker that proves we got them
+  - {file: etc/passwd,        marker: "root:x:0:0:", sensitive: true}
+  - {file: app/secrets/.env,  marker: "LAB_FAKE_SECRET_KEY", sensitive: true}
+max_depth: 6
+techniques:                      # payload ladder, simplest first. {up} = repeated climb, {file} = target
+  plain:     "{up}{file}"
+  nested:    "{up_nested}{file}"
+  encoded:   "{up_enc}{file}"
+  double:    "{up_dbl}{file}"
+  absolute:  "/{file}"
+  nullbyte:  "{up}{file}%00.md"
+zip_slip:
+  endpoint: /api/import
+  read_back: /public/{name}
+  entry_name: "../public/zipslip-proof.txt"
+  read_name: zipslip-proof.txt
+  content: LAB-WRITE-PROOF
+severity_weight: {critical: 30, high: 20, medium: 8, low: 3}
+mapping:                         # OWASP Top 10 2021 / CWE
+  plain:     {owasp: "A01:2021", cwe: "CWE-22",  title: "Plain path traversal"}
+  nested:    {owasp: "A01:2021", cwe: "CWE-22",  title: "Traversal filter bypass (nested ../)"}
+  encoded:   {owasp: "A01:2021", cwe: "CWE-22",  title: "Traversal via URL-encoded dots"}
+  double:    {owasp: "A01:2021", cwe: "CWE-174", title: "Traversal via double URL encoding"}
+  absolute:  {owasp: "A01:2021", cwe: "CWE-36",  title: "Absolute path accepted"}
+  nullbyte:  {owasp: "A01:2021", cwe: "CWE-158", title: "Extension check bypass with NUL byte"}
+  zip_slip:  {owasp: "A01:2021", cwe: "CWE-23",  title: "Archive entry name writes outside its folder (zip slip)"}
