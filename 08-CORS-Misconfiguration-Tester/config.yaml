@@ -1,0 +1,16 @@
+# Lab values. The tester only talks to loopback.
+base: http://127.0.0.1:5008
+trusted_origin: http://trusted.local
+evil_domain: evil.test
+session_cookie: "session=lab-user-token"
+marker: "FAKE-SECRET"          # text that proves the response had private data
+endpoints:
+  - {path: /api/profile, note: "reflects any Origin"}
+  - {path: /api/account, note: "trusts null Origin"}
+  - {path: /api/orders, note: "startswith() check"}
+  - {path: /api/billing, note: "endswith() check"}
+  - {path: /api/team, note: "any subdomain over http"}
+  - {path: /api/public, note: "wildcard, no private data"}
+  - {path: /api/safe, note: "exact allowlist"}
+fixed_prefix: /fixed
+severity_points: {critical: 40, high: 30, medium: 15, low: 5}
