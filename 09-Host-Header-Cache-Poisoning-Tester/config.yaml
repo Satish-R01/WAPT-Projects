@@ -1,0 +1,7 @@
+# Lab values. The tester only talks to loopback.
+base: http://127.0.0.1:5009
+evil_domain: evil.test            # canary domain, never contacted
+internal_host: admin.internal     # fake internal vhost used in the lab
+fixed_prefix: /fixed
+override_headers: [X-Forwarded-Host, X-Host, X-Forwarded-Server, X-Original-Host, Forwarded]
+severity_points: {critical: 40, high: 30, medium: 15, low: 5}
