@@ -1,0 +1,9 @@
+# Lab values. The tester only talks to loopback.
+base: http://127.0.0.1:5010
+fixed_prefix: /fixed
+client_id: lab-spa
+registered_redirect: https://app.lab.test/callback
+evil_domain: evil.test            # canary domain, never contacted
+allowed_scope: read
+escalated_scope: "read admin"
+severity_points: {critical: 40, high: 30, medium: 15, low: 5}
