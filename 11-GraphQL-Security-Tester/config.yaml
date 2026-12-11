@@ -1,0 +1,9 @@
+base: http://127.0.0.1:5730
+paths: {vulnerable: /graphql, fixed: /fixed/graphql}
+low_token: tok-bob            # fake low privilege token of the lab
+victim_id: 1                  # admin user id whose data must not be readable by bob
+alias_count: 60
+depth_levels: 8
+batch_size: 30
+brute_passwords: [wrong1, wrong2, wrong3, wrong4, Lab-Only-Pass-1]
+brute_user: alice
