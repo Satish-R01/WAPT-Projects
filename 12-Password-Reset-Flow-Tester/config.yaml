@@ -1,0 +1,12 @@
+base: http://127.0.0.1:5740
+paths:
+  vulnerable: /v
+  fixed: /f
+known_user: alice@lab.test
+other_user: bob@lab.test
+unknown_user: nobody@lab.test
+rate_limit_attempts: 15
+expiry_advance_seconds: 604800
+weak_password: "1"
+new_password: "Str0ng!Lab-Pass-2026"
+weights: {RST01: 20, RST02: 25, RST03: 25, RST04: 15, RST05: 15, RST06: 10, RST07: 10, RST08: 15, RST09: 30}
