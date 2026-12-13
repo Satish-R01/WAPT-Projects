@@ -1,0 +1,13 @@
+base: http://127.0.0.1:5750
+paths:
+  vulnerable: /v
+  fixed: /f
+user: alice
+password: "Passw0rd!lab"
+other_user: bob
+other_password: "Bob#Secret2026"
+wrong_otp: "000000"
+attempts: 12
+expiry_advance_seconds: 3600
+min_otp_digits: 6
+weights: {OTP01: 30, OTP02: 25, OTP03: 25, OTP04: 15, OTP05: 30, OTP06: 30, OTP07: 15, OTP08: 25}
